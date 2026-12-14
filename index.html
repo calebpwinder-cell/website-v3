@@ -111,36 +111,36 @@
             </button>
         </div>
 
-
 <div class="settings-box">
     <h2>Tab Cloaking</h2>
+    <p>Change your browser tab's appearance.</p>
 
-    <label for="tabTitle">Tab Title</label>
-    <input
-        type="text"
-        id="tabTitle"
-        placeholder="Enter tab title..."
-    >
+    <div class="tab-cloak-buttons">
+        <button onclick="cloakTab('New Tab', null)">
+            New Tab
+        </button>
 
-    <label for="tabIcon">Tab Icon</label>
-    <select id="tabIcon">
-        <option value="v3">V3 Default</option>
-        <option value="game">Game Controller</option>
-        <option value="globe">Globe</option>
-        <option value="star">Star</option>
-    </select>
+        <button onclick="cloakTab('Google Drive', 'drive.google.com')">
+            Google Drive
+        </button>
 
-    <button onclick="applyTabCloak()">
-        Apply Changes
-    </button>
+        <button onclick="cloakTab('Google Classroom', 'classroom.google.com')">
+            Google Classroom
+        </button>
 
-    <button onclick="resetTabCloak()">
-        Reset to Default
-    </button>
+        <button onclick="cloakTab('Canvas', 'canvas.instructure.com')">
+            Canvas
+        </button>
 
-    <p id="cloakStatus"></p>
+        <button onclick="cloakTab('Gmail', 'mail.google.com')">
+            Gmail
+        </button>
+
+        <button onclick="cloakTab('Google Slides', 'slides.google.com')">
+            Google Slides
+        </button>
+    </div>
 </div>
-
 
             <div class="settings-box">
                 <h2>Color</h2>
