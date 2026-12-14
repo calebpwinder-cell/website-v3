@@ -111,10 +111,36 @@
             </button>
         </div>
 
-            <div class="settings-box">
-                <h2>Tab Cloaking</h2>
-                <p>Tab cloaking settings will go here.</p>
-            </div>
+
+<div class="settings-box">
+    <h2>Tab Cloaking</h2>
+
+    <label for="tabTitle">Tab Title</label>
+    <input
+        type="text"
+        id="tabTitle"
+        placeholder="Enter tab title..."
+    >
+
+    <label for="tabIcon">Tab Icon</label>
+    <select id="tabIcon">
+        <option value="v3">V3 Default</option>
+        <option value="game">Game Controller</option>
+        <option value="globe">Globe</option>
+        <option value="star">Star</option>
+    </select>
+
+    <button onclick="applyTabCloak()">
+        Apply Changes
+    </button>
+
+    <button onclick="resetTabCloak()">
+        Reset to Default
+    </button>
+
+    <p id="cloakStatus"></p>
+</div>
+
 
             <div class="settings-box">
                 <h2>Color</h2>
