@@ -4087,32 +4087,13 @@ function setBackground(backgroundName) {
 
 setBackground("interstellar");
 
+/* TAB CLOAKING */
 
-// =========================
-// TAB CLOAKING
-// =========================
+function cloakTab(title, domain) {
+    // Change tab title
+    document.title = title;
 
-const defaultTabTitle = "V3";
-
-const tabIcons = {
-    v3: "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#171b25"/><text x="50" y="68" font-size="55" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold">V3</text></svg>'
-    ),
-
-    game: "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="75" font-size="75" text-anchor="middle">🎮</text></svg>'
-    ),
-
-    globe: "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="75" font-size="75" text-anchor="middle">🌐</text></svg>'
-    ),
-
-    star: "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="75" font-size="75" text-anchor="middle">⭐</text></svg>'
-    )
-};
-
-function setTabIcon(icon) {
+    // Find or create favicon element
     let favicon = document.querySelector("link[rel~='icon']");
 
     if (!favicon) {
@@ -4121,55 +4102,14 @@ function setTabIcon(icon) {
         document.head.appendChild(favicon);
     }
 
-    favicon.href = tabIcons[icon] || tabIcons.v3;
+    // Change favicon
+    if (domain) {
+        favicon.href =
+            `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+    } else {
+        favicon.href =
+            "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%233b82f6%22/></svg>";
+    }
 }
 
-function applyTabCloak() {
-    const title = document.getElementById("tabTitle").value.trim();
-    const icon = document.getElementById("tabIcon").value;
-
-    if (!title) {
-        document.getElementById("cloakStatus").textContent =
-            "Please enter a tab title.";
-        return;
-    }
-
-    document.title = title;
-    setTabIcon(icon);
-
-    localStorage.setItem("v3TabTitle", title);
-    localStorage.setItem("v3TabIcon", icon);
-
-    document.getElementById("cloakStatus").textContent =
-        "Tab appearance updated!";
-}
-
-function resetTabCloak() {
-    document.title = defaultTabTitle;
-    setTabIcon("v3");
-
-    localStorage.removeItem("v3TabTitle");
-    localStorage.removeItem("v3TabIcon");
-
-    document.getElementById("tabTitle").value = "";
-    document.getElementById("tabIcon").value = "v3";
-
-    document.getElementById("cloakStatus").textContent =
-        "Default V3 appearance restored.";
-}
-
-// Load saved settings
-window.addEventListener("DOMContentLoaded", function() {
-    const savedTitle = localStorage.getItem("v3TabTitle");
-    const savedIcon = localStorage.getItem("v3TabIcon");
-
-    if (savedTitle) {
-        document.title = savedTitle;
-        document.getElementById("tabTitle").value = savedTitle;
-    }
-
-    if (savedIcon && tabIcons[savedIcon]) {
-        setTabIcon(savedIcon);
-        document.getElementById("tabIcon").value = savedIcon;
-    }
 });
