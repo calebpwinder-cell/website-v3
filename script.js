@@ -4111,5 +4111,3 @@ function cloakTab(title, domain) {
             "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%233b82f6%22/></svg>";
     }
 }
-
-});
