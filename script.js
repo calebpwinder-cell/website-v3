@@ -4087,28 +4087,4 @@ function setBackground(backgroundName) {
 
 setBackground("interstellar");
 
-/* TAB CLOAKING */
-
-function cloakTab(title, domain) {
-    // Change tab title
-    document.title = title;
-
-    // Find or create favicon element
-    let favicon = document.querySelector("link[rel~='icon']");
-
-    if (!favicon) {
-        favicon = document.createElement("link");
-        favicon.rel = "icon";
-        document.head.appendChild(favicon);
-    }
-
-    // Change favicon
-    if (domain) {
-        favicon.href =
-            `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-    } else {
-        favicon.href =
-            "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%233b82f6%22/></svg>";
-    }
-}
 });
