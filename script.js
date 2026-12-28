@@ -4110,4 +4110,4 @@ function cloakTab(title, domain) {
     }
 }
 
-});
+);
